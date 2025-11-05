@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aarav Sarda | Full Stack & Animation Developer</title>
+
+<style>
+/* =======================================================================
+   GLOBAL STYLES
+======================================================================= */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  scroll-behavior: smooth;
+  font-family: 'Poppins', sans-serif;
+}
+body {
+  background: radial-gradient(circle at top left, #000010, #010a20, #001);
+  color: #fff;
+  overflow-x: hidden;
+  position: relative;
+}
+a {
+  text-decoration: none;
+  color: #00ffff;
+  transition: 0.3s ease;
+}
+a:hover { color: #0fffd9; }
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-thumb {
+  background: #00ffff55;
+  border-radius: 10px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #00ffffaa;
+}
+
+/* =======================================================================
+   NAVBAR
+======================================================================= */
+header {
+  width: 100%;
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 999;
+  background: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(0,255,255,0.2);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 18px 60px;
+}
+.logo {
+  font-size: 2em;
+  font-weight: bold;
+  color: #0ff;
+  letter-spacing: 2px;
+  text-shadow: 0 0 15px #0ff;
+  cursor: pointer;
+}
+nav ul {
+  list-style: none;
+  display: flex;
+  gap: 35px;
+}
+nav ul li a {
+  position: relative;
+  font-weight: 500;
+  letter-spacing: 0.5px;
+  color: #fff;
+}
+nav ul li a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -5px;
+  width: 0%;
+  height: 2px;
+  background: #0ff;
+  transition: width 0.3s ease;
+}
+nav ul li a:hover::after {
+  width: 100%;
+}
+
+/* =======================================================================
+   HERO SECTION
+======================================================================= */
+.hero {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  text-align: center;
+  overflow: hidden;
+  padding-top: 100px;
+  background: radial-gradient(circle at center, #010a18 20%, #000010 90%);
+}
+.hero h1 {
+  font-size: 3.5em;
+  color: #0ff;
+  text-shadow: 0 0 20px #0ff, 0 0 40px #0ff;
+  animation: glow 2s infinite alternate;
+}
+.hero p {
+  margin-top: 20px;
+  max-width: 650px;
+  font-size: 1.3em;
+  color: #aee;
+}
+.hero .btn {
+  margin-top: 40px;
+  padding: 15px 45px;
+  border-radius: 30px;
+  border: 2px solid #0ff;
+  color: #0ff;
+  background: transparent;
+  letter-spacing: 1px;
+  font-weight: 500;
+  transition: 0.4s ease;
+  box-shadow: 0 0 20px #0ff inset, 0 0 15px #0ff;
+}
+.hero .btn:hover {
+  background: #0ff;
+  color: #000;
+  box-shadow: 0 0 40px #0ff, 0 0 80px #0ff;
+}
+@keyframes glow {
+  from { text-shadow: 0 0 15px #0ff; }
+  to { text-shadow: 0 0 35px #0ff, 0 0 80px #0ff; }
+}
+
+/* Animated Neon Circles in Hero */
+.hero::before, .hero::after {
+  content: "";
+  position: absolute;
+  border: 3px solid #0ff5;
+  border-radius: 50%;
+  animation: floatRings 12s infinite linear;
+}
+.hero::before {
+  width: 400px;
+  height: 400px;
+  top: -150px;
+  left: -150px;
+}
+.hero::after {
+  width: 600px;
+  height: 600px;
+  bottom: -200px;
+  right: -200px;
+}
+@keyframes floatRings {
+  from { transform: rotate(0deg) scale(1); }
+  to { transform: rotate(360deg) scale(1.2); }
+}
+
+/* =======================================================================
+   ABOUT SECTION
+======================================================================= */
+.about {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-around;
+  padding: 120px 50px;
+  position: relative;
+}
+.about::before {
+  content: "";
+  position: absolute;
+  width: 200px;
+  height: 200px;
+  background: rgba(0,255,255,0.1);
+  filter: blur(100px);
+  top: 10%;
+  left: 5%;
+}
+.about img {
+  width: 320px;
+  height: 320px;
+  border-radius: 50%;
+  border: 5px solid #0ff;
+  box-shadow: 0 0 50px #0ff;
+  animation: float 5s infinite ease-in-out alternate;
+}
+@keyframes float {
+  from { transform: translateY(0px); }
+  to { transform: translateY(20px); }
+}
+.about-text {
+  max-width: 600px;
+}
+.about-text h2 {
+  color: #0ff;
+  margin-bottom: 20px;
+  font-size: 2.2em;
+}
+.about-text p {
+  color: #cce;
+  line-height: 1.8;
+  margin-bottom: 15px;
+}
+
+/* =======================================================================
+   SKILLS SECTION
+======================================================================= */
+.skills {
+  padding: 100px 40px;
+  background: radial-gradient(circle, #000 30%, #011 100%);
+  text-align: center;
+}
+.skills h2 {
+  color: #0ff;
+  font-size: 2.5em;
+  margin-bottom: 50px;
+}
+.skill-boxes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 40px;
+}
+.skill-box {
+  border: 1px solid rgba(0,255,255,0.2);
+  border-radius: 15px;
+  padding: 30px;
+  background: rgba(0,0,0,0.5);
+  transition: transform 0.4s, box-shadow 0.4s;
+  position: relative;
+  overflow: hidden;
+}
+.skill-box:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 0 30px #0ff;
+}
+.skill-box::after {
+  content: "";
+  position: absolute;
+  width: 0%;
+  height: 3px;
+  left: 0;
+  bottom: 0;
+  background: #0ff;
+  transition: width 0.6s ease;
+}
+.skill-box:hover::after { width: 100%; }
+.skill-box h3 {
+  color: #0ff;
+  margin-bottom: 10px;
+}
+.skill-box p {
+  color: #ccc;
+  font-size: 0.95em;
+}
+
+/* Skill Bars */
+.skill-meter {
+  margin-top: 15px;
+  background: #033;
+  height: 8px;
+  border-radius: 10px;
+  overflow: hidden;
+}
+.skill-fill {
+  height: 8px;
+  width: 0%;
+  background: linear-gradient(90deg, #0ff, #09f);
+  box-shadow: 0 0 10px #0ff;
+  transition: width 2s ease;
+}
+
+/* =======================================================================
+   PROJECTS SECTION
+======================================================================= */
+.projects {
+  padding: 100px 50px;
+  background: linear-gradient(120deg, #000a15, #001);
+}
+.projects h2 {
+  color: #0ff;
+  text-align: center;
+  margin-bottom: 40px;
+  font-size: 2.5em;
+}
+.project-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 40px;
+}
+.project {
+  border-radius: 20px;
+  overflow: hidden;
+  background: rgba(0,0,0,0.6);
+  border: 1px solid rgba(0,255,255,0.3);
+  box-shadow: 0 0 15px #0ff3;
+  transform: perspective(600px) rotateY(0deg);
+  transition: transform 0.5s, box-shadow 0.5s;
+}
+.project:hover {
+  transform: perspective(600px) rotateY(5deg) translateY(-10px);
+  box-shadow: 0 0 40px #0ff;
+}
+.project img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+}
+.project-info {
+  padding: 20px;
+}
+.project-info h3 {
+  color: #0ff;
+  margin-bottom: 10px;
+}
+.project-info p {
+  color: #ccc;
+  line-height: 1.4;
+}
+
+/* =======================================================================
+   CONTACT
+======================================================================= */
+.contact {
+  background: radial-gradient(circle, #000 60%, #011 100%);
+  text-align: center;
+  padding: 100px 20px;
+}
+.contact h2 {
+  color: #0ff;
+  font-size: 2.5em;
+  margin-bottom: 30px;
+}
+.contact a {
+  color: #0ff;
+  font-weight: 500;
+  transition: 0.3s ease;
+  text-shadow: 0 0 15px #0ff;
+}
+.contact a:hover {
+  color: #fff;
+  text-shadow: 0 0 30px #0ff, 0 0 60px #0ff;
+}
+.contact p {
+  margin: 15px 0;
+  color: #ccc;
+}
+
+/* =======================================================================
+   FOOTER
+======================================================================= */
+footer {
+  text-align: center;
+  padding: 20px;
+  background: #000;
+  font-size: 0.9em;
+  color: #888;
+  border-top: 1px solid rgba(0,255,255,0.2);
+}
+
+/* =======================================================================
+   CANVAS BACKGROUND
+======================================================================= */
+canvas#bg {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+}
+
+@media(max-width:768px){
+  header{flex-direction:column;padding:15px 30px;}
+  .about{flex-direction:column;text-align:center;}
+  .about img{margin-bottom:30px;}
+}
+</style>
+</head>
+
+<body>
+<canvas id="bg"></canvas>
+
+<header>
+  <div class="logo">AARAV SARDA</div>
+  <nav>
+    <ul>
+      <li><a href="#hero">Home</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+</header>
+
+<section id="hero" class="hero">
+  <h1>Hi, I'm Aarav Sarda</h1>
+  <p>A Full Stack Developer and Animation Designer passionate about creating stunning, futuristic, and high-performance web experiences.</p>
+  <a href="#projects" class="btn">Explore My Work</a>
+</section>
+
+<section id="about" class="about">
+  <img src="https://cdn-icons-png.flaticon.com/512/921/921071.png" alt="Aarav Photo">
+  <div class="about-text">
+    <h2>About Me</h2>
+    <p>I’m Aarav Sarda, a creative developer who blends technology with art. My passion lies in creating interactive, animated, and functional designs that leave a strong impact.</p>
+    <p>From crafting neon portfolios to designing immersive 3D environments, I focus on merging logic, design, and storytelling. Every line of code I write aims to turn imagination into motion.</p>
+  </div>
+</section>
+
+<section id="skills" class="skills">
+  <h2>Technical Skills</h2>
+  <div class="skill-boxes">
+    <div class="skill-box"><h3>HTML5 / CSS3</h3><p>Pixel-perfect layouts with responsive beauty.</p><div class="skill-meter"><div class="skill-fill" style="width:95%"></div></div></div>
+    <div class="skill-box"><h3>JavaScript / React</h3><p>Dynamic and intelligent UI creation.</p><div class="skill-meter"><div class="skill-fill" style="width:90%"></div></div></div>
+    <div class="skill-box"><h3>Python / Flask</h3><p>Powerful backend and automation.</p><div class="skill-meter"><div class="skill-fill" style="width:85%"></div></div></div>
+    <div class="skill-box"><h3>Animation Design</h3><p>Fluid motion effects and storytelling.</p><div class="skill-meter"><div class="skill-fill" style="width:92%"></div></div></div>
+    <div class="skill-box"><h3>Database / API</h3><p>Data-driven logic & RESTful integration.</p><div class="skill-meter"><div class="skill-fill" style="width:80%"></div></div></div>
+  </div>
+</section>
+
+<section id="projects" class="projects">
+  <h2>Featured Projects</h2>
+  <div class="project-grid">
+    <div class="project">
+      <img src="https://cdn.dribbble.com/users/1162077/screenshots/3848914/programming.gif">
+      <div class="project-info">
+        <h3>Neon Portfolio</h3>
+        <p>A futuristic glowing personal website featuring advanced animations and seamless responsiveness.</p>
+      </div>
+    </div>
+    <div class="project">
+      <img src="https://cdn.dribbble.com/users/926537/screenshots/4502924/python.gif">
+      <div class="project-info">
+        <h3>Python Automation</h3>
+        <p>Automating workflows using Python and Flask for real-time data management and optimization.</p>
+      </div>
+    </div>
+    <div class="project">
+      <img src="https://cdn.dribbble.com/users/1059583/screenshots/4171367/coding-freak.gif">
+      <div class="project-info">
+        <h3>Interactive Game Login</h3>
+        <p>Animated, gamified login interface with dynamic effects and local data handling.</p>
+      </div>
+    </div>
+    <div class="project">
+      <img src="https://cdn.dribbble.com/users/32512/screenshots/3603484/media_dashboard.gif">
+      <div class="project-info">
+        <h3>AI Dashboard</h3>
+        <p>Real-time analytics platform built using Flask, Chart.js, and AI visualizations.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="contact">
+  <h2>Contact Me</h2>
+  <p>📧 Email: <a href="mailto:aaravsarda9874@gmail.com">aaravsarda9874@gmail.com</a></p>
+  <p>📱 Phone: <a href="tel:9874967377">9874967377</a></p>
+  <p>📸 Instagram: <a href="https://www.instagram.com/aaravsarda_10">@aaravsarda_10</a></p>
+</section>
+
+<footer>
+  © 2025 Aarav Sarda | Designed & Coded with 💙⚡ | All Rights Reserved
+</footer>
+
+<script>
+/* =======================================================================
+   ANIMATED PARTICLE BACKGROUND
+======================================================================= */
+const canvas=document.getElementById('bg');
+const ctx=canvas.getContext('2d');
+canvas.width=innerWidth;
+canvas.height=innerHeight;
+let particles=[];
+class Particle{
+  constructor(x,y,size,speedX,speedY){
+    this.x=x;this.y=y;this.size=size;this.speedX=speedX;this.speedY=speedY;
+  }
+  update(){
+    this.x+=this.speedX;this.y+=this.speedY;
+    if(this.x<0||this.x>innerWidth)this.speedX*=-1;
+    if(this.y<0||this.y>innerHeight)this.speedY*=-1;
+  }
+  draw(){
+    ctx.beginPath();
+    ctx.arc(this.x,this.y,this.size,0,Math.PI*2);
+    ctx.fillStyle="rgba(0,255,255,0.7)";
+    ctx.shadowBlur=15;
+    ctx.shadowColor="#0ff";
+    ctx.fill();
+  }
+}
+function init(){
+  particles=[];
+  for(let i=0;i<120;i++){
+    const size=Math.random()*3+1;
+    const x=Math.random()*innerWidth;
+    const y=Math.random()*innerHeight;
+    const sx=(Math.random()-0.5)*1.5;
+    const sy=(Math.random()-0.5)*1.5;
+    particles.push(new Particle(x,y,size,sx,sy));
+  }
+}
+function animate(){
+  ctx.clearRect(0,0,innerWidth,innerHeight);
+  for(let p of particles){p.update();p.draw();}
+  requestAnimationFrame(animate);
+}
+init();animate();
+window.addEventListener('resize',()=>{canvas.width=innerWidth;canvas.height=innerHeight;init();});
+</script>
+
+</body>
+</html>
